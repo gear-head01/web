@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Traffic Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-chart-line"></i> Website Traffic Simulator</h1>
+            <p class="subtitle">Educational tool for testing website analytics</p>
+            <div class="status-badge" id="statusBadge">
+                <span class="dot"></span>
+                <span>Loading...</span>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <!-- Left Column -->
+            <div class="left-column">
+                <!-- Control Panel -->
+                <div class="card">
+                    <h2><i class="fas fa-play-circle"></i> Control Panel</h2>
+                    <div class="control-buttons">
+                        <button id="startBtn" class="btn btn-success">
+                            <i class="fas fa-play"></i> Start Simulation
+                        </button>
+                        <button id="stopBtn" class="btn btn-danger">
+                            <i class="fas fa-stop"></i> Stop
+                        </button>
+                        <button id="resetBtn" class="btn btn-warning">
+                            <i class="fas fa-redo"></i> Reset Stats
+                        </button>
+                    </div>
+                    
+                    <div class="simulation-info">
+                        <div class="info-item">
+                            <span>Uptime:</span>
+                            <strong id="uptime">0s</strong>
+                        </div>
+                        <div class="info-item">
+                            <span>Active Websites:</span>
+                            <strong id="activeWebsites">0</strong>
+                        </div>
+                        <div class="info-item">
+                            <span>Active Proxies:</span>
+                            <strong id="activeProxies">0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="card">
+                    <h2><i class="fas fa-chart-bar"></i> Real-time Statistics</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #4CAF50;">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalViews">0</h3>
+                                <p>Total Views</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #2196F3;">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="uniqueViews">0</h3>
+                                <p>Unique Visitors</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #00BCD4;">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="successRate">100%</h3>
+                                <p>Success Rate</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #FF9800;">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="activeSessions">0</h3>
+                                <p>Active Sessions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Website Manager -->
+                <div class="card">
+                    <h2><i class="fas fa-globe"></i> Website Manager</h2>
+                    <div class="form-group">
+                        <label>Website Name</label>
+                        <input type="text" id="siteName" placeholder="My Website">
+                    </div>
+                    <div class="form-group">
+                        <label>Website URL</label>
+                        <input type="url" id="siteUrl" placeholder="https://example.com">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Daily Views Target</label>
+                            <input type="number" id="dailyTarget" value="1000">
+                        </div>
+                        <div class="form-group">
+                            <label>Unique Visitor %</label>
+                            <input type="number" id="uniquePercent" min="0" max="100" value="30">
+                        </div>
+                    </div>
+                    <button id="addWebsiteBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Website
+                    </button>
+                    
+                    <div class="websites-list" id="websitesList">
+                        <!-- Websites will be added here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="right-column">
+                <!-- Proxy Manager -->
+                <div class="card">
+                    <h2><i class="fas fa-server"></i> Proxy Manager</h2>
+                    <div class="form-group">
+                        <label>Add Proxies (one per line)</label>
+                        <textarea id="proxyInput" rows="8" placeholder="Format:
+ip:port
+user:pass@ip:port
+192.168.1.1:8080
+proxyuser:proxypass@45.76.89.12:3128"></textarea>
+                    </div>
+                    <div class="button-group">
+                        <button id="addProxiesBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Proxies
+                        </button>
+                        <button id="clearProxiesBtn" class="btn btn-warning">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+                    
+                    <div class="proxies-stats">
+                        <h3>Proxy Health</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="proxyHealthBar" style="width: 100%"></div>
+                        </div>
+                        <div class="stats-row">
+                            <span>Total Proxies:</span>
+                            <strong id="totalProxies">0</strong>
+                        </div>
+                        <div class="stats-row">
+                            <span>Healthy Proxies:</span>
+                            <strong id="healthyProxies">0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Log -->
+                <div class="card">
+                    <h2><i class="fas fa-history"></i> Activity Log</h2>
+                    <div class="log-container" id="activityLog">
+                        <div class="log-entry">
+                            <span class="timestamp">[00:00:00]</span>
+                            <span class="message">System initialized. Ready to start simulation.</span>
+                        </div>
+                    </div>
+                    <div class="log-controls">
+                        <button id="clearLogBtn" class="btn btn-small">
+                            <i class="fas fa-broom"></i> Clear Log
+                        </button>
+                        <button id="exportLogBtn" class="btn btn-small">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Website Statistics -->
+                <div class="card">
+                    <h2><i class="fas fa-chart-pie"></i> Website Statistics</h2>
+                    <div class="websites-stats" id="websitesStats">
+                        <!-- Website stats will be added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>⚠️ <strong>Educational Use Only:</strong> Only use this tool on websites you own or have permission to test.</p>
+            <p>Raspberry Pi Traffic Simulator v1.0</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

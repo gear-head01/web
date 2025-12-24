@@ -1,0 +1,12 @@
+{
+  "name": "traffic-simulator-ui",
+  "version": "1.0.0",
+  "description": "Website Traffic Simulator Dashboard",
+  "scripts": {
+    "dev": "npx serve . -p 3000",
+    "build": "echo 'Static site - no build required'"
+  },
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}
